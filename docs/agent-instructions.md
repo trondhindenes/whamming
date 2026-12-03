@@ -14,7 +14,9 @@ see it. If `update` warns about a name clash, tell the user that another running
     whamming update --title "Fix login redirect loop" --link https://linear.app/acme/issue/ENG-42
 
 {{claude}}Working/idle and permission prompts are tracked automatically by Whamming's Claude Code hooks.{{/claude}}{{pi}}Working/idle and dialogs waiting for the user are tracked automatically by Whamming's pi extension.{{/pi}} You report:
-- a one-line `--title` when you start a task, and again when the task changes.
+- a one-line `--title` when you start a task, and again when the task changes. Write it for a human
+  skimming the dashboard: a short plain-language summary of the work, in your own words. Never paste the
+  prompt, a message header or other raw input (`<cross-session-message from=...>`, XML/JSON, paths).
 - `--status waiting --detail "<the question>"` right BEFORE ending a turn where you need the human
   (question, approval, review). The {{claude}}hooks never override{{/claude}}{{pi}}extension never overrides{{/pi}} this.
 - `--status blocked --detail "..."` when you're waiting on something that isn't the human (CI, another agent).
